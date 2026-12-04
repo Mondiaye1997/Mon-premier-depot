@@ -1,0 +1,54 @@
+{{> entete}}
+
+<h2>Ajouter un produit</h2>
+
+<form id="form-produit" novalidate>
+    <label for="nom">Nom du produit</label>
+    <input type="text" id="nom" required>
+
+    <label for="categorie">Catégorie</label>
+    <input type="text" id="categorie" required>
+
+    <label for="prix">Prix de vente</label>
+    <input type="number" id="prix" min="0" step="0.01" required>
+
+    <label for="quantite">Quantité en stock</label>
+    <input type="number" id="quantite" min="0" step="1" required>
+
+    <button type="submit">Ajouter</button>
+    <div id="champ-erreur" class="erreur"></div>
+</form>
+
+<h2>Produits en stock</h2>
+
+<ul id="liste-produits">
+    {{#each produits}}
+        <li>
+            <span>
+                {{this.nom}} — {{this.categorie}} —
+                Prix : {{this.prix}} —
+                Quantité : {{this.quantite}}
+            </span>
+
+            <label class="libelle-promotion">
+                <input
+                    type="checkbox"
+                    class="promotion"
+                    data-id-produit="{{this.id_produit}}"
+                    {{#if this.en_promotion}}checked{{/if}}
+                >
+                <span>En promotion</span>
+            </label>
+
+            <button
+                type="button"
+                class="supprimer"
+                data-id-produit="{{this.id_produit}}"
+            >
+                Supprimer
+            </button>
+        </li>
+    {{/each}}
+</ul>
+
+{{> footer}}
